@@ -52,3 +52,21 @@ Use the project `.venv` and `.cmd` wrappers in PowerShell. On POSIX, use `.venv/
 ## 5. Specs & Roadmap Alignment
 - Existing `docs/SPEC.md`, `docs/spec_*.md`, and `ROADMAP.md` remain valid project documentation.
 - Active feature execution uses `docs/specs/<nnn>-<feature>.md` (4-block tracker per global `AGENTS.md`), referencing detailed technical specs (e.g., `docs/spec_chat_explorer.md`) without duplicating them.
+
+
+## 6. Documentation Consistency Gate
+
+### Responsibilities
+- Code and tests define implemented behavior. README describes current capabilities, setup, limitations and demonstration material. ROADMAP tracks completed directions and next priorities, not per-run publication history.
+- Feature specs preserve decisions, contracts, stage completion, acceptance and material findings. Reference/how-to documents describe actual contracts and procedures. PRs and GitHub Actions own review, current CI results and merge status; link to them instead of duplicating transient status everywhere.
+- Keep planned, implemented, verified and manually accepted states distinct. Historical failures belong in explicitly historical sections written in the past tense, not as active stop instructions after resolution. A completed feature does not imply a published release.
+
+### Required workflow
+1. Before implementation, identify the active spec explicitly; never infer it solely from the highest spec number. In Block 3 of new or actively updated specs, list concrete documentation paths affected by the package: README, ROADMAP, active spec, relevant parent milestone status, reference and how-to documents. Classify each as requiring an update, reviewed unchanged, or not applicable with a reason. Keep the existing four-block format; do not bulk-rewrite archived specs.
+2. Update contracts and usage documentation in the same logical change as behavior. On manual acceptance, reconcile the active spec and the affected parent milestone status. On completion of a major direction, reconcile README and ROADMAP with the accepted scope.
+3. Before committing or opening/updating a PR, review the entire package against its target branch, including existing uncommitted changes and all commits in the PR, not only the last commit. Check the documentation list against the actual code, tests and confirmed acceptance. Unchanged documents need review, not artificial edits.
+4. Review old specs only where the new package affects their live status, links or contracts. Preserve unaffected historical decisions. Use links to detailed owning documents rather than copying their full contents into summaries.
+5. In the PR and milestone report, identify documents updated, reviewed unchanged, and not applicable. Do not mark the documentation review complete while material contradictions or stale current-status statements remain. Use .github/pull_request_template.md for PRs; PR titles and descriptions are in English.
+6. After CI or merge, report the confirmed result and use the PR as its authoritative record. Do not create a documentation-only commit merely to append each successful CI run or merge event. Correct genuinely misleading current statuses when required; release publication remains a separate explicit action.
+
+This is a semantic self-review obligation, not an automated hook. Link checks and green CI cannot certify documentation accuracy. No new hook or forced README change is required for every code change.
